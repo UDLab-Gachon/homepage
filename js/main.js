@@ -2,6 +2,7 @@
 
 /* ── Alumni Data ── */
 const alumniData = [
+  { name: '이은정', degree: 'phd', year: 2026, yearText: '2026년 8월 졸업예정', thesis: '수도권 노인복지시설 공급의 공간적 형평성에 관한 연구', link: 'papers/이은정_박사학위논문.pdf' },
   { name: '박태리', degree: 'ms', year: 2024, thesis: '공개공지 설계기준 비교 및 실증분석', affiliation: 'PMA 주임' },
   { name: '임현석', degree: 'ms', year: 2020, thesis: '저층주거지 가로환경 개선을 위한 노상주차 배치방식에 관한 연구', affiliation: '(주)양지 도시건축연구소 연구원' },
   { name: '홍진기', degree: 'ms', year: 2018, thesis: '지역 특성에 따른 가로환경개선사업 효과분석', affiliation: '(주)제이와이엔코 도시계획부 과장' },
@@ -105,19 +106,28 @@ function renderAlumni(data) {
     return;
   }
   data.forEach(a => {
-    const card = document.createElement('div');
-    card.className = 'alumni-card';
+    const hasLink = !!a.link;
+    const card = document.createElement(hasLink ? 'a' : 'div');
+    card.className = 'alumni-card' + (hasLink ? ' alumni-card-link' : '');
     card.dataset.degree = a.degree;
+    if (hasLink) {
+      card.href = a.link;
+      card.target = '_blank';
+      card.rel = 'noopener';
+      card.title = '학위논문 보기';
+    }
     const degreeLabel = a.degree === 'phd' ? 'Ph.D.' : 'M.S.';
     const degreeClass = a.degree === 'phd' ? 'degree-phd' : 'degree-ms';
+    const yearText = a.yearText || `${a.year}년 졸업`;
     card.innerHTML = `
       <div class="alumni-avatar"><i class="fas fa-user-graduate"></i></div>
       <div class="alumni-info">
         <h4>${a.name}</h4>
         <span class="alumni-degree-badge ${degreeClass}">${degreeLabel}</span>
-        <div class="alumni-year">${a.year}년 졸업</div>
+        <div class="alumni-year">${yearText}</div>
         ${a.thesis ? `<div class="alumni-thesis"><i class="fas fa-book"></i> ${a.thesis}</div>` : ''}
         ${a.affiliation ? `<div class="alumni-affiliation"><i class="fas fa-briefcase"></i> ${a.affiliation}</div>` : ''}
+        ${hasLink ? `<div class="alumni-link-hint"><i class="fas fa-file-pdf"></i> 학위논문 보기</div>` : ''}
       </div>`;
     grid.appendChild(card);
   });
