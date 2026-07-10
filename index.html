@@ -519,15 +519,12 @@
   <div class="visitor-counter" id="visitorCounter"></div>
 </footer>
 
-<!-- Visitor Counter (GoatCounter API v0) -->
+<!-- Visitor Counter (GoatCounter public counter – no API token needed) -->
 <script>
 (function() {
-  var API  = 'https://udlab-gachon.goatcounter.com/api/v0/stats/total';
-  var TOKEN = '1kocmo32e8jrq17yt1jcoxbyha10xdf1ckaff411jeihjneb770w';
-  var HEADERS = {
-    'Authorization': 'Bearer ' + TOKEN,
-    'Content-Type': 'application/json'
-  };
+  // Token-free, CORS-enabled public counter endpoint.
+  // Requires "Allow adding visitor counts on your website" to be ON in GoatCounter site settings.
+  var COUNTER = 'https://udlab-gachon.goatcounter.com/counter/TOTAL.json';
 
   function display(weekCount, totalCount) {
     var html =
@@ -550,25 +547,24 @@
     if (done === 2) display(weekCount, totalCount);
   }
 
-  // 1) Total count (all time)
-  var allStart = '2020-01-01T00:00:00Z';
-  var allEnd   = new Date().toISOString();
-
-  fetch(API + '?start=' + encodeURIComponent(allStart) + '&end=' + encodeURIComponent(allEnd), { headers: HEADERS })
+  // 1) Total (all time, whole site) — the TOTAL path aggregates every page
+  fetch(COUNTER)
     .then(function(r) { return r.json(); })
-    .then(function(d) { totalCount = d.total || '0'; })
+    .then(function(d) { totalCount = (d && d.count) ? d.count : '0'; })
     .catch(function()  { totalCount = '-'; })
     .finally(checkDone);
 
-  // 2) Weekly count (last 7 days)
-  var now     = new Date();
-  var weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-  weekAgo.setMinutes(0, 0, 0);
-  now.setMinutes(0, 0, 0);
+  // 2) Weekly (last 7 days) — same endpoint filtered by start date
+  function ymd(d) {
+    return d.getFullYear() + '-' +
+      ('0' + (d.getMonth() + 1)).slice(-2) + '-' +
+      ('0' + d.getDate()).slice(-2);
+  }
+  var weekAgo = new Date(new Date().getTime() - 7 * 24 * 60 * 60 * 1000);
 
-  fetch(API + '?start=' + encodeURIComponent(weekAgo.toISOString()) + '&end=' + encodeURIComponent(now.toISOString()), { headers: HEADERS })
+  fetch(COUNTER + '?start=' + ymd(weekAgo))
     .then(function(r) { return r.json(); })
-    .then(function(d) { weekCount = d.total || '0'; })
+    .then(function(d) { weekCount = (d && d.count) ? d.count : '0'; })
     .catch(function()  { weekCount = '-'; })
     .finally(checkDone);
 })();
