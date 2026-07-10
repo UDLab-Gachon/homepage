@@ -518,6 +518,11 @@ body { top: 0 !important; }
 .alumni-thesis i { margin-right: 5px; color: var(--green-light); }
 .alumni-affiliation { font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-top: 3px; }
 .alumni-affiliation i { margin-right: 5px; color: var(--green-light); }
+.alumni-card-link { text-decoration: none; color: inherit; cursor: pointer; }
+.alumni-card-link:hover { background: rgba(74,158,94,0.06); }
+.alumni-link-hint { font-size: 0.78rem; color: var(--green-light); font-weight: 600; margin-top: 7px; }
+.alumni-link-hint i { margin-right: 5px; }
+.alumni-card-link:hover .alumni-link-hint { text-decoration: underline; }
 
 /* ── Contact ── */
 .contact-grid {
