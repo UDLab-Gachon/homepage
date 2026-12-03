@@ -2,7 +2,7 @@
 
 /* ── Alumni Data ── */
 const alumniData = [
-  { name: '이은정', degree: 'phd', year: 2026, thesis: '수도권 노인복지시설 공급의 공간적 형평성에 관한 연구', link: 'papers/Lee-Eunjung-PhD-Dissertation.pdf' },
+  { name: '이은정', degree: 'phd', year: 2026, thesis: '수도권 노인복지시설 공급의 공간적 형평성에 관한 연구', affiliation: 'H&E 도시건축연구소 대표', link: 'papers/Lee-Eunjung-PhD-Dissertation.pdf' },
   { name: '김준석', degree: 'ms', year: 2026, thesis: '도시설계 관점에서 본 Behavior Setting의 시대적 변화 분석 : 시기별 한국 로맨스 영화를 중심으로' },
   { name: '박태리', degree: 'ms', year: 2024, thesis: '공개공지 설계기준 비교 및 실증분석', affiliation: 'PMA 주임' },
   { name: '임현석', degree: 'ms', year: 2020, thesis: '저층주거지 가로환경 개선을 위한 노상주차 배치방식에 관한 연구', affiliation: '(주)양지 도시건축연구소 연구원' },
