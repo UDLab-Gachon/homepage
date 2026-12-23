@@ -518,6 +518,8 @@ body { top: 0 !important; }
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
+.alumni-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; border-radius: 50%; }
+.alumni-avatar:has(img) { width: 72px; height: 72px; }
 .alumni-avatar i { font-size: 1.3rem; color: var(--green-light); }
 .alumni-info h4 { font-size: 0.97rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
 .alumni-degree-badge {

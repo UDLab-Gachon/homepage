@@ -2,7 +2,7 @@
 
 /* ── Alumni Data ── */
 const alumniData = [
-  { name: '이은정', degree: 'phd', year: 2026, thesis: '수도권 노인복지시설 공급의 공간적 형평성에 관한 연구', affiliation: 'H&E 도시건축연구소 대표', link: 'papers/Lee-Eunjung-PhD-Dissertation.pdf', comic: 'toons.html#elderly-care-equity' },
+  { name: '이은정', photo: 'images/이은정.jpg', degree: 'phd', year: 2026, thesis: '수도권 노인복지시설 공급의 공간적 형평성에 관한 연구', affiliation: 'H&E 도시건축연구소 대표', link: 'papers/Lee-Eunjung-PhD-Dissertation.pdf', comic: 'toons.html#elderly-care-equity' },
   { name: '김준석', degree: 'ms', year: 2026, thesis: '도시설계 관점에서 본 Behavior Setting의 시대적 변화 분석 : 시기별 한국 로맨스 영화를 중심으로', comic: 'toons.html#behavior-setting' },
   { name: '박태리', degree: 'ms', year: 2024, thesis: '공개공지 설계기준 비교 및 실증분석', affiliation: 'PMA 주임', comic: 'toons.html#public-open-space' },
   { name: '임현석', degree: 'ms', year: 2020, thesis: '저층주거지 가로환경 개선을 위한 노상주차 배치방식에 관한 연구', affiliation: '(주)양지 도시건축연구소 연구원', comic: 'toons.html#street-parking' },
@@ -135,7 +135,7 @@ function renderAlumni(data) {
     const degreeClass = a.degree === 'phd' ? 'degree-phd' : 'degree-ms';
     const yearText = a.yearText || `${a.year}년 졸업`;
     card.innerHTML = `
-      <div class="alumni-avatar"><i class="fas fa-user-graduate"></i></div>
+      <div class="alumni-avatar">${a.photo ? `<img src="${a.photo}" alt="${a.name}" width="72" height="72" />` : '<i class="fas fa-user-graduate"></i>'}</div>
       <div class="alumni-info">
         <h4>${a.name}</h4>
         <span class="alumni-degree-badge ${degreeClass}">${degreeLabel}</span>

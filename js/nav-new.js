@@ -11,7 +11,7 @@
     research:     '',
     publications: '',
     projects:     '',
-    members:      '',
+    members:      '2026-12-23',
     toons:        '2026-12-23-2',
     gallery:      ''
   };
