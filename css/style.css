@@ -66,6 +66,19 @@ img { display: block; max-width: 100%; }
 .nav-link:hover, .nav-link.active {
   color: #fff; background: rgba(74,158,94,0.2);
 }
+/* ── NEW badge on nav tabs (js/nav-new.js) ── */
+.nav-link { position: relative; }
+.nav-new {
+  position: absolute; top: -5px; right: -4px;
+  padding: 2px 5px; border-radius: 8px;
+  background: #d93636; color: #fff;
+  font-size: 0.58rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.03em;
+}
+.hamburger { position: relative; }
+.hamburger.has-new::after {
+  content: ''; position: absolute; top: 5px; right: 1px;
+  width: 9px; height: 9px; border-radius: 50%; background: #d93636;
+}
 /* ── Google Translate Widget ── */
 #google_translate_element {
   display: inline-block;
@@ -890,4 +903,5 @@ body { top: 0 !important; }
   }
   .nav-links.open { display: flex; }
   .nav-link { padding: 12px 28px; border-radius: 0; }
+  .nav-new { position: static; margin-left: 8px; vertical-align: 2px; }
 }
