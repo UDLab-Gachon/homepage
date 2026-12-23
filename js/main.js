@@ -3,7 +3,7 @@
 /* ── Alumni Data ── */
 const alumniData = [
   { name: '이은정', degree: 'phd', year: 2026, thesis: '수도권 노인복지시설 공급의 공간적 형평성에 관한 연구', affiliation: 'H&E 도시건축연구소 대표', link: 'papers/Lee-Eunjung-PhD-Dissertation.pdf' },
-  { name: '김준석', degree: 'ms', year: 2026, thesis: '도시설계 관점에서 본 Behavior Setting의 시대적 변화 분석 : 시기별 한국 로맨스 영화를 중심으로' },
+  { name: '김준석', degree: 'ms', year: 2026, thesis: '도시설계 관점에서 본 Behavior Setting의 시대적 변화 분석 : 시기별 한국 로맨스 영화를 중심으로', comic: 'toons.html#behavior-setting' },
   { name: '박태리', degree: 'ms', year: 2024, thesis: '공개공지 설계기준 비교 및 실증분석', affiliation: 'PMA 주임' },
   { name: '임현석', degree: 'ms', year: 2020, thesis: '저층주거지 가로환경 개선을 위한 노상주차 배치방식에 관한 연구', affiliation: '(주)양지 도시건축연구소 연구원' },
   { name: '홍진기', degree: 'ms', year: 2018, thesis: '지역 특성에 따른 가로환경개선사업 효과분석', affiliation: '(주)제이와이엔코 도시계획부 과장' },
@@ -107,15 +107,29 @@ function renderAlumni(data) {
     return;
   }
   data.forEach(a => {
-    const hasLink = !!a.link;
-    const card = document.createElement(hasLink ? 'a' : 'div');
-    card.className = 'alumni-card' + (hasLink ? ' alumni-card-link' : '');
+    const hasLink = !!a.link;    // 학위논문 PDF
+    const hasComic = !!a.comic;  // 논문 소개 만화 (toons.html)
+    // 둘 중 하나만 있으면 카드 전체가 링크, 둘 다 있으면 카드 안에 링크 두 개
+    const single = hasLink !== hasComic;
+    const card = document.createElement(single ? 'a' : 'div');
+    card.className = 'alumni-card' + (single ? ' alumni-card-link' : '');
     card.dataset.degree = a.degree;
-    if (hasLink) {
+    if (single && hasLink) {
       card.href = a.link;
       card.target = '_blank';
       card.rel = 'noopener';
       card.title = '학위논문 보기';
+    } else if (single) {
+      card.href = a.comic;
+      card.title = '만화로 보기';
+    }
+    const thesisHint = '<i class="fas fa-file-pdf"></i> 학위논문 보기';
+    const comicHint = '<i class="fas fa-book-open"></i> 만화로 보기';
+    let hints = '';
+    if (single) {
+      hints = `<div class="alumni-link-hint">${hasLink ? thesisHint : comicHint}</div>`;
+    } else if (hasLink && hasComic) {
+      hints = `<div class="alumni-link-hint alumni-link-pair"><a href="${a.link}" target="_blank" rel="noopener">${thesisHint}</a><a href="${a.comic}">${comicHint}</a></div>`;
     }
     const degreeLabel = a.degree === 'phd' ? 'Ph.D.' : 'M.S.';
     const degreeClass = a.degree === 'phd' ? 'degree-phd' : 'degree-ms';
@@ -128,7 +142,7 @@ function renderAlumni(data) {
         <div class="alumni-year">${yearText}</div>
         ${a.thesis ? `<div class="alumni-thesis"><i class="fas fa-book"></i> ${a.thesis}</div>` : ''}
         ${a.affiliation ? `<div class="alumni-affiliation"><i class="fas fa-briefcase"></i> ${a.affiliation}</div>` : ''}
-        ${hasLink ? `<div class="alumni-link-hint"><i class="fas fa-file-pdf"></i> 학위논문 보기</div>` : ''}
+        ${hints}
       </div>`;
     grid.appendChild(card);
   });
@@ -164,6 +178,17 @@ if (alumniSortEl) {
 
 // Initial render
 renderAlumni(getSortedAlumni('all', 'newest'));
+
+/* ── Deep link: index.html#alumni 로 들어오면 졸업생 탭을 엽니다 ── */
+function openAlumniFromHash() {
+  if (location.hash !== '#alumni') return;
+  const btn = document.querySelector('.tab-btn[data-tab="alumni"]');
+  const sec = document.getElementById('members');
+  if (btn) btn.click();
+  if (sec) sec.scrollIntoView();
+}
+window.addEventListener('hashchange', openAlumniFromHash);
+window.addEventListener('load', openAlumniFromHash);
 
 /* ── Count-Up Animation ── */
 let countUpDone = false;
