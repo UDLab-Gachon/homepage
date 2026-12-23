@@ -13,7 +13,7 @@
     projects:     '',
     members:      '2026-12-23',
     toons:        '2026-12-23-2',
-    gallery:      ''
+    gallery:      '2026-12-23'
   };
   const SHOW_DAYS = 90;   // 업데이트 후 이 기간이 지나면 열어보지 않았어도 NEW를 내립니다
   const KEY = 'udlab_seen_updates';
