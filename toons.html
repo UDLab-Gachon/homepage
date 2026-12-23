@@ -53,11 +53,18 @@
 <section class="section section-light" style="padding-top:60px;">
   <div class="container">
 
+    <!-- 만화 목록: 아래 만화들을 읽어 맨 아래 스크립트가 자동으로 채웁니다 (직접 고칠 필요 없음) -->
+    <nav class="toon-index" id="toon-list" aria-label="만화 목록" hidden>
+      <h2 class="toon-index-title">만화 목록</h2>
+      <ul class="toon-index-list"></ul>
+    </nav>
+
     <!--
       새 만화를 추가하려면:
       1) toons/ 아래에 새 폴더를 만들고 cut01.png ~ cut12.png 를 넣습니다.
       2) 아래 <article class="toon"> ... </article> 블록을 통째로 복사해 이 주석 바로 아래(맨 위)에 붙입니다.
       3) id, EP 번호, 제목, 저자, 논문 제목, 이미지 경로와 설명(alt)을 바꿉니다.
+      상단 '만화 목록'과 '목록으로' 버튼은 자동으로 생깁니다.
     -->
 
     <!-- EP.02 임현석 (2020, 석사) -->
@@ -163,6 +170,46 @@ hamburger.addEventListener('click', () => navLinksEl.classList.toggle('open'));
 navLinksEl.querySelectorAll('.nav-link').forEach(link => {
   link.addEventListener('click', () => navLinksEl.classList.remove('open'));
 });
+
+/* Toon Index: 페이지의 만화를 읽어 상단 목록과 '목록으로' 버튼을 만듭니다 */
+(() => {
+  const index = document.getElementById('toon-list');
+  const list = index.querySelector('.toon-index-list');
+  document.querySelectorAll('article.toon[id]').forEach(toon => {
+    const text = sel => (toon.querySelector(sel)?.textContent || '').trim();
+    const cover = toon.querySelector('.toon-cut img');
+
+    const link = document.createElement('a');
+    link.className = 'toon-index-card';
+    link.href = '#' + toon.id;
+    if (cover) {
+      const img = document.createElement('img');
+      img.src = cover.getAttribute('src');
+      img.alt = '';
+      img.width = img.height = 84;
+      link.append(img);
+    }
+    const info = document.createElement('span');
+    info.className = 'toon-index-info';
+    [['ep', '.toon-ep'], ['name', '.toon-title'], ['author', '.toon-meta li']].forEach(([name, sel]) => {
+      const el = document.createElement('span');
+      el.className = 'toon-index-' + name;
+      el.textContent = text(sel);
+      info.append(el);
+    });
+    link.append(info);
+    const item = document.createElement('li');
+    item.append(link);
+    list.append(item);
+
+    const back = document.createElement('a');
+    back.className = 'toon-btn';
+    back.href = '#toon-list';
+    back.innerHTML = '<i class="fas fa-list"></i> 목록으로';
+    toon.querySelector('.toon-actions')?.append(back);
+  });
+  index.hidden = !list.children.length;
+})();
 
 /* Toon Viewer: 컷을 누르면 크게 보고, 좌우로 넘겨 봅니다 */
 document.querySelectorAll('[data-toon]').forEach(grid => {
