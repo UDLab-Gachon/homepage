@@ -795,16 +795,14 @@ body { top: 0 !important; }
 }
 .toon-index-card:hover { border-color: var(--green-light); box-shadow: var(--shadow); }
 .toon-index-card:focus-visible { outline: 3px solid var(--green-light); outline-offset: 3px; }
-.toon-index-card img { flex: none; width: 84px; height: 84px; border-radius: 8px; object-fit: cover; }
+.toon-index-card img { flex: none; width: 84px; height: 84px; border-radius: 8px; object-fit: cover; object-position: 50% 36%; }
 .toon-index-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.45; }
 .toon-index-ep { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; color: var(--green-mid); }
 .toon-index-name { font-weight: 700; color: var(--text-dark); word-break: keep-all; }
 .toon-index-author { font-size: 0.82rem; color: var(--text-mid); }
 
 /* Shorts (세로 동영상) */
-.shorts { margin-bottom: 64px; scroll-margin-top: 84px; }
 .short { display: flex; align-items: center; justify-content: center; gap: 40px; }
-.short + .short { margin-top: 40px; }
 .short-video {
   flex: none; width: 300px; height: auto; aspect-ratio: 9 / 16;
   background: #fdf0d8; border: 3px solid #5b4638; border-radius: 16px;
