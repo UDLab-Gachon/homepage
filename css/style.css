@@ -61,6 +61,7 @@ img { display: block; max-width: 100%; }
   padding: 8px 14px;
   border-radius: 6px;
   font-size: 0.92rem; font-weight: 500;
+  white-space: nowrap;
   transition: color var(--transition), background var(--transition);
 }
 .nav-link:hover, .nav-link.active {
@@ -800,6 +801,17 @@ body { top: 0 !important; }
 .toon-index-name { font-weight: 700; color: var(--text-dark); word-break: keep-all; }
 .toon-index-author { font-size: 0.82rem; color: var(--text-mid); }
 
+/* Shorts (세로 동영상) */
+.shorts { margin-bottom: 64px; scroll-margin-top: 84px; }
+.short { display: flex; align-items: center; justify-content: center; gap: 40px; }
+.short + .short { margin-top: 40px; }
+.short-video {
+  flex: none; width: 300px; height: auto; aspect-ratio: 9 / 16;
+  background: #fdf0d8; border: 3px solid #5b4638; border-radius: 16px;
+}
+.short-info { flex: 0 1 460px; min-width: 0; }
+.short-info .toon-actions { justify-content: flex-start; }
+
 .toon { margin-bottom: 64px; scroll-margin-top: 84px; }
 .toon-header { max-width: 820px; margin: 0 auto 28px; text-align: center; }
 .toon-ep {
@@ -887,14 +899,17 @@ body { top: 0 !important; }
   .toon-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .toon-title { font-size: 1.6rem; }
   .toon-index { margin-bottom: 44px; }
+  .short { flex-direction: column; gap: 20px; text-align: center; }
+  .short-info { flex-basis: auto; }
+  .short-info .toon-actions { justify-content: center; }
   .toon-index-list li { flex-basis: 100%; }
   .toon-lb-nav { width: 44px; height: 44px; top: auto; bottom: 14px; transform: none; }
   .toon-lb .toon-lb-img { max-width: 96vw; max-height: 78vh; }
   .toon-cta { padding: 20px; }
 }
 
-/* Toons 탭이 추가되어 메뉴가 9개가 되었으므로, 메뉴가 넘치기 전에(1100px 이하) 접히도록 함 */
-@media (max-width: 1100px) {
+/* Toons 탭이 추가되어 메뉴가 9개가 되었으므로, 메뉴가 넘치기 전에(1200px 이하) 접히도록 함 */
+@media (max-width: 1200px) {
   .hamburger { display: block; }
   .nav-links {
     display: none; flex-direction: column;

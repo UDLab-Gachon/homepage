@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toons – Urban Design Lab</title>
-  <meta name="description" content="가천대학교 Urban Design Lab의 연구를 12컷 만화로 소개합니다." />
+  <title>Toons &amp; Shorts – Urban Design Lab</title>
+  <meta name="description" content="가천대학교 Urban Design Lab의 연구를 12컷 만화와 쇼츠 동영상으로 소개합니다." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="만화로 보는 연구 – Urban Design Lab" />
   <meta property="og:description" content="사랑은 어디서 시작될까? 로맨스 영화 12편으로 읽은 도시의 변화를 12컷 만화로 소개합니다." />
@@ -32,7 +32,7 @@
       <li><a href="index.html#publications" class="nav-link">Publications</a></li>
       <li><a href="projects.html" class="nav-link">Projects</a></li>
       <li><a href="index.html#members" class="nav-link">Members</a></li>
-      <li><a href="toons.html" class="nav-link active">Toons</a></li>
+      <li><a href="toons.html" class="nav-link active">Toons &amp; Shorts</a></li>
       <li><a href="gallery.html" class="nav-link">Gallery</a></li>
       <li><a href="index.html#contact" class="nav-link">Contact</a></li>
       <li><div id="google_translate_element"></div></li>
@@ -44,14 +44,45 @@
 <section class="gallery-hero">
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <h1 class="hero-title fade-in">Toons</h1>
-    <p class="hero-desc fade-in">연구실의 성과를 12컷 만화로 소개합니다!</p>
+    <h1 class="hero-title fade-in">Toons &amp; Shorts</h1>
+    <p class="hero-desc fade-in">연구실의 성과를 12컷 만화와 쇼츠로 소개합니다!</p>
   </div>
 </section>
 
 <!-- ===== TOONS ===== -->
 <section class="section section-light" style="padding-top:60px;">
   <div class="container">
+
+    <!--
+      새 쇼츠를 추가하려면:
+      1) shorts/ 아래에 새 폴더를 만들고 video.mp4(세로 9:16, 100MB 미만)와 poster.jpg(첫 화면)를 넣습니다.
+      2) 아래 <article class="short"> ... </article> 블록을 복사해 맨 위에 붙이고 id, 제목, 설명, 경로를 바꿉니다.
+    -->
+    <section class="shorts" id="shorts" aria-labelledby="shorts-title">
+      <h2 class="toon-index-title" id="shorts-title">쇼츠</h2>
+
+      <!-- 택티컬 어바니즘 (만화 EP.05) -->
+      <article class="short" id="short-tactical-urbanism">
+        <video class="short-video" controls playsinline preload="none" width="1080" height="1920"
+               poster="shorts/tactical-urbanism/poster.jpg" aria-label="동네를 바꾼 일주일 실험 쇼츠 동영상, 한국어 내레이션과 자막">
+          <source src="shorts/tactical-urbanism/video.mp4" type="video/mp4" />
+          <a href="shorts/tactical-urbanism/video.mp4">동영상 내려받기</a>
+        </video>
+        <div class="short-info">
+          <span class="toon-ep">SHORTS · 1분 20초</span>
+          <h3 class="toon-title">동네를 바꾼 일주일 실험</h3>
+          <p class="toon-sub">성남동 중원노인종합복지관에서 학생들과 선배 시민들이 함께한 작은 실험. 동네를 바꾸는 시도는 왜 어떤 것은 통하고 어떤 것은 망설이게 할까?</p>
+          <ul class="toon-meta">
+            <li><i class="fas fa-user-tie"></i> 김재철, 진현영 · Land (2023)</li>
+            <li><i class="fas fa-microphone"></i> 내레이션은 AI 음성입니다</li>
+          </ul>
+          <div class="toon-actions">
+            <a class="toon-btn" href="#tactical-urbanism"><i class="fas fa-images"></i> 12컷 만화로 보기</a>
+            <a class="toon-btn" href="https://doi.org/10.3390/land13010014" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> 논문 보기</a>
+          </div>
+        </div>
+      </article>
+    </section>
 
     <!-- 만화 목록: 아래 만화들을 읽어 맨 아래 스크립트가 자동으로 채웁니다 (직접 고칠 필요 없음) -->
     <nav class="toon-index" id="toon-list" aria-label="만화 목록" hidden>
@@ -98,6 +129,7 @@
       <footer class="toon-footer">
         <p class="toon-note">수업에서 진행한 한 동네 사례라 현장 변수를 모두 통제하지는 못했습니다. 등장인물과 대사는 이해를 돕기 위해 꾸몄습니다. 원문(CC BY 4.0)을 만화로 각색했습니다.</p>
         <div class="toon-actions">
+          <a class="toon-btn" href="#shorts"><i class="fas fa-circle-play"></i> 쇼츠로 보기</a>
           <a class="toon-btn" href="toons/tactical-urbanism/poster.png" target="_blank" rel="noopener"><i class="fas fa-image"></i> 한 장으로 보기</a>
           <a class="toon-btn" href="https://doi.org/10.3390/land13010014" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> 논문 보기</a>
         </div>
