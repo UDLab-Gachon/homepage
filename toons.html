@@ -69,7 +69,7 @@
       1) shorts/ 아래에 새 폴더를 만들고 video.mp4(세로 9:16, 100MB 미만)와 poster.jpg(첫 화면)를 넣습니다.
       2) 아래 <article class="toon short"> ... </article> 블록을 복사해 맨 위에 붙이고 id, 제목, 설명, 경로를 바꿉니다.
 
-      만화와 쇼츠 모두 상단 목록과 '목록으로' 버튼에 자동으로 들어갑니다.
+      만화와 쇼츠 모두 상단 목록과 '목록으로' 버튼에 자동으로 들어갑니다. 상단 목록에는 항상 쇼츠가 먼저, 만화가 나중에 나옵니다.
     -->
 
     <!-- 공개공지 흡연 (만화 EP.06) -->
@@ -393,7 +393,10 @@ navLinksEl.querySelectorAll('.nav-link').forEach(link => {
 (() => {
   const index = document.getElementById('toon-list');
   const list = index.querySelector('.toon-index-list');
-  document.querySelectorAll('article.toon[id]').forEach(toon => {
+  // 목록에는 쇼츠를 모두 먼저, 그다음 만화를 보여 줍니다 (각각 페이지에 놓인 순서대로)
+  const toons = [...document.querySelectorAll('article.toon[id]')];
+  const isShort = toon => toon.classList.contains('short');
+  [...toons.filter(isShort), ...toons.filter(toon => !isShort(toon))].forEach(toon => {
     const text = sel => (toon.querySelector(sel)?.textContent || '').trim();
     const cover = toon.querySelector('.toon-cut img')?.getAttribute('src') || toon.querySelector('video')?.getAttribute('poster');
 
